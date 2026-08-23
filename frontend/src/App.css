@@ -1,0 +1,63 @@
+:root {
+  --page: #0b1020;
+  --surface: #121a2e;
+  --surface-raised: #19233b;
+  --border: #293754;
+  --text: #eff4ff;
+  --muted: #aab7d1;
+  --accent: #7c8cff;
+  --accent-hover: #98a5ff;
+  --danger: #ffb4b4;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; }
+body { margin: 0; color: var(--text); background: radial-gradient(circle at top left, #1c2950 0, var(--page) 42rem); font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+button { font: inherit; }
+
+.app-shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; min-height: 100vh; max-width: 1600px; margin: 0 auto; padding: 1.5rem; }
+.panel { display: flex; min-height: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: 0 18px 50px rgb(0 0 0 / 22%); }
+.panel-header, .editor-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.25rem; }
+.panel-header { border-bottom: 1px solid var(--border); }
+.editor-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .8125rem; }
+.eyebrow { margin: 0 0 .25rem; color: var(--accent-hover); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2 { margin-bottom: 0; font-size: 1.125rem; letter-spacing: -.02em; }
+.language-badge, .status { border-radius: 999px; padding: .35rem .65rem; background: #253254; color: #c9d2ff; font-size: .75rem; font-weight: 700; }
+.status { background: #3d3371; color: #e3ddff; }
+
+.editor-wrapper { flex: 1; min-height: 20rem; overflow: auto; background: #0a0f1d; }
+.editor-wrapper > div { min-height: 100%; }
+.editor-wrapper textarea:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+button { border: 0; border-radius: 8px; padding: .65rem 1rem; color: #fff; background: var(--accent); cursor: pointer; font-weight: 700; transition: background .15s ease, transform .15s ease; }
+button:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
+button:disabled { cursor: wait; opacity: .65; }
+
+.review-content { flex: 1; overflow: auto; padding: 1.5rem; color: #dce5f7; line-height: 1.65; text-align: left; }
+.review-content > :first-child { margin-top: 0; }
+.review-content h1, .review-content h2, .review-content h3 { margin: 1.7rem 0 .7rem; color: #fff; }
+.review-content h1 { font-size: 1.4rem; }
+.review-content h2 { font-size: 1.15rem; }
+.review-content h3 { font-size: 1rem; }
+.review-content p, .review-content ul, .review-content ol { margin: 0 0 1rem; }
+.review-content li + li { margin-top: .4rem; }
+.review-content strong { color: #fff; }
+.review-content code { border-radius: 5px; padding: .15rem .35rem; background: #24304c; color: #d5dcff; font-family: var(--font-mono); font-size: .9em; }
+.review-content pre { margin: 1rem 0; overflow: auto; border: 1px solid var(--border); border-radius: 10px; background: #090e1a; padding: 1rem; }
+.review-content pre code { padding: 0; background: transparent; }
+.review-content blockquote { margin: 1rem 0; border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1rem; color: var(--muted); }
+.review-content table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+.review-content th, .review-content td { border: 1px solid var(--border); padding: .65rem; }
+.review-content th { background: var(--surface-raised); }
+.empty-state { display: grid; min-height: 100%; place-content: center; max-width: 22rem; margin: auto; color: var(--muted); text-align: center; }
+.empty-state-icon { margin-bottom: 1rem; color: var(--accent-hover); font-size: 2rem; }
+.empty-state h3 { margin-bottom: .5rem; color: var(--text); }
+.empty-state p { margin-bottom: 0; }
+.message { border-radius: 10px; padding: 1rem; }
+.message-error { border: 1px solid #8b414c; background: #3a2028; color: var(--danger); }
+
+@media (max-width: 850px) {
+  .app-shell { grid-template-columns: 1fr; min-height: auto; padding: 1rem; }
+  .panel { min-height: 34rem; }
+}

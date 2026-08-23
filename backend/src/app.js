@@ -1,13 +1,24 @@
-const express =  require('express')
-const aiRoutes = require('./routes/ai.routes')
-const app = express()
+const express = require('express');
+const cors = require('cors');
 
-app.get('/', (req, res)=>{
- res.send("Hello")
-})
+const aiRoutes = require('./routes/ai.routes');
 
+const app = express();
 
+app.use(cors());
+app.use(express.json());
 
-app.use('/ai', aiRoutes)
+app.get('/', (req, res) => {
+  res.json({ status: 'ok' });
+});
 
-module.exports = app
+app.use('/ai', aiRoutes);
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(err.status || 500).json({
+    message: 'Unable to generate a code review. Please try again.',
+  });
+});
+
+module.exports = app;

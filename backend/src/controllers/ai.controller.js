@@ -1,15 +1,16 @@
-const aiService = require("../services/ai.service")
+const aiService = require('../services/ai.service');
 
+module.exports.getReview = async (req, res, next) => {
+  const { code } = req.body;
 
-module.exports.getResponse = async (req, res) => {
-   const prompt = req.query.prompt
-   
-   if (!prompt){
+  if (typeof code !== 'string' || !code.trim()) {
+    return res.status(400).json({ message: 'Code is required.' });
+  }
 
-    return res.status(400).send("Prompt is required")
-   }
-
-   const response = await aiService(prompt)
-
-   res.send(response)
-}
+  try {
+    const response = await aiService(code);
+    return res.json(response);
+  } catch (error) {
+    return next(error);
+  }
+};
